@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace Quanlykhoahoc
 {
     public class Program
@@ -8,7 +10,8 @@ namespace Quanlykhoahoc
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddDbContext<SchoolContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
